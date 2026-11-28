@@ -289,6 +289,7 @@ class VerificationTest extends TestCase
             'name' => 'A different name', 'email' => $this->freelancer->email,
         ])->assertSessionHasNoErrors();
         $this->assertSame('reverification_required', $request->fresh()->status);
+        $this->get(route('profile.edit'))->assertOk()->assertSee('Your name changed, so your identity needs a new review.');
         $this->get(route('profile.edit'))->assertOk()->assertSee('Your name changed, so your identity needs a new review.')
             ->assertSee(route('verification.create', ['kind' => 'identity']), false);
         $this->assertSame('approved', $portfolio->fresh()->status);
