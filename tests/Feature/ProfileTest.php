@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\FreelancerProfile;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -95,5 +96,18 @@ class ProfileTest extends TestCase
             ->assertRedirect('/profile');
 
         $this->assertNotNull($user->fresh());
+    }
+
+    public function test_public_portfolio_link_stays_on_the_freelancers_profile(): void
+    {
+        $freelancer = User::factory()->create(['role' => 'freelancer']);
+        FreelancerProfile::create(['user_id' => $freelancer->id])->portfolioItems()->create(['title' => 'Public sample work', 'type' => 'project']);
+        foreach (['client', 'freelancer'] as $role) {
+            $this->actingAs(User::factory()->create(['role' => $role]))->get(route('freelancers.show', $freelancer))
+                ->assertOk()->assertSee('href="'.route('freelancers.show', $freelancer).'#portfolio"', false)
+                ->assertSee('id="portfolio"', false)->assertSee('Public sample work');
+        }
+        $freelancer->freelancerProfile->portfolioItems()->delete();
+        $this->get(route('freelancers.show', $freelancer))->assertOk()->assertDontSee('View their portfolio');
     }
 }

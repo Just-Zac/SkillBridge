@@ -22,7 +22,7 @@ class VerificationService
             return DB::transaction(function () use ($user, $data, &$storedPaths) {
                 User::whereKey($user->id)->lockForUpdate()->firstOrFail();
                 $request = $user->verificationRequests()->where('kind', $data['kind'])->lockForUpdate()->first();
-                if ($request && ! in_array($request->status, ['rejected', 'more_information'], true)) {
+                if ($request && ! in_array($request->status, ['rejected', 'more_information', 'reverification_required'], true)) {
                     throw ValidationException::withMessages(['kind' => 'This request is already pending or approved.']);
                 }
                 if ((int) $data['submission'] !== ($request?->submission ?? 0)) {
@@ -84,6 +84,7 @@ class VerificationService
     {
         Gate::forUser($reviewer)->authorize('review', $request);
         DB::transaction(function () use ($reviewer, $request, $data) {
+            User::whereKey($request->user_id)->lockForUpdate()->firstOrFail();
             $request = VerificationRequest::whereKey($request->id)->lockForUpdate()->firstOrFail();
             if ($request->status !== 'pending' || $request->submission !== (int) $data['submission']) {
                 throw ValidationException::withMessages(['decision' => 'This submission has already changed or been reviewed. Reload the request.']);
@@ -99,5 +100,12 @@ class VerificationService
                 route('verification.show', $request, absolute: false), 'verification-decision:'.$decision->id
             );
         });
+    }
+
+    public function requireNewIdentityReview(User $user): void
+    {
+        $request = $user->verificationRequests()->where('kind', 'identity')
+            ->whereIn('status', ['pending', 'approved'])->lockForUpdate()->first();
+        $request?->update(['status' => 'reverification_required']);
     }
 }

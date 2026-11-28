@@ -260,4 +260,69 @@ class VerificationTest extends TestCase
         $this->assertSame(1, $request->evidence()->count());
         $this->assertSame(1, $request->decisions()->count());
     }
+
+    public function test_invalid_old_input_redisplays_usable_forms(): void
+    {
+        FreelancerProfile::create(['user_id' => $this->freelancer->id])->portfolioItems()->create(['title' => 'Own work', 'type' => 'project']);
+        $form = route('verification.create', ['kind' => 'portfolio']);
+        $this->actingAs($this->freelancer)->from($form)->post(route('verification.store'), [
+            'kind' => 'portfolio', 'submission' => 0, 'notes' => ['invalid'], 'portfolio_item_ids' => 'invalid',
+        ])->assertSessionHasErrors(['notes', 'portfolio_item_ids']);
+        $this->get($form)->assertOk()->assertSee('Own work');
+        $request = $this->submitIdentity();
+        $this->actingAs($this->admin)->from(route('verification.show', $request))->post(route('verification.review', $request), [
+            'submission' => 1, 'decision' => 'approved', 'reason' => ['invalid'],
+        ])->assertSessionHasErrors('reason');
+        $this->get(route('verification.show', $request))->assertOk()->assertSee('Review evidence');
+        $this->assertSame('pending', $request->fresh()->status);
+    }
+
+    public function test_name_change_requires_reverification_and_retains_previous_decisions(): void
+    {
+        $request = $this->submitIdentity();
+        $this->review($request, 'approved');
+        $portfolio = $this->freelancer->verificationRequests()->create([
+            'kind' => 'portfolio', 'status' => 'approved', 'submission' => 1,
+            'notes' => 'Approved portfolio evidence.', 'submitted_at' => now(),
+        ]);
+        $this->actingAs($this->freelancer)->patch(route('profile.update'), [
+            'name' => 'A different name', 'email' => $this->freelancer->email,
+        ])->assertSessionHasNoErrors();
+        $this->assertSame('reverification_required', $request->fresh()->status);
+        $this->get(route('profile.edit'))->assertOk()->assertSee('Your name changed, so your identity needs a new review.')
+            ->assertSee(route('verification.create', ['kind' => 'identity']), false);
+        $this->assertSame('approved', $portfolio->fresh()->status);
+        $this->assertSame(1, $request->decisions()->count());
+        $this->assertSame('approved', $request->decisions()->sole()->decision);
+        $this->get(route('freelancers.show', $this->freelancer))->assertOk()->assertDontSee('Identity verified')->assertSee('Portfolio verified');
+        $this->get(route('verification.show', $request))->assertOk()->assertSee('Add information and resubmit');
+        $this->get(route('verification.create', ['kind' => 'identity']))->assertOk()->assertSee('Resubmit for review');
+        $this->post(route('verification.store'), [
+            'kind' => 'identity', 'submission' => 1, 'notes' => 'Please review the identity evidence with my corrected name.',
+        ])->assertSessionHasNoErrors();
+        $request->refresh();
+        $this->assertSame(2, $request->submission);
+        $this->review($request, 'approved');
+        $this->assertSame(2, $request->decisions()->count());
+        $this->actingAs($this->freelancer)->get(route('freelancers.show', $this->freelancer))->assertOk()->assertSee('Identity verified');
+    }
+
+    public function test_name_change_blocks_stale_pending_review_but_unchanged_name_keeps_approval(): void
+    {
+        $request = $this->submitIdentity();
+        $this->patch(route('profile.update'), ['name' => 'Corrected name', 'email' => $this->freelancer->email])->assertSessionHasNoErrors();
+        $this->actingAs($this->admin)->post(route('verification.review', $request), [
+            'submission' => 1, 'decision' => 'approved', 'reason' => 'Approval from an outdated review form.',
+        ])->assertSessionHasErrors('decision');
+        $this->assertSame(0, $request->decisions()->count());
+        $this->actingAs($this->freelancer)->post(route('verification.store'), [
+            'kind' => 'identity', 'submission' => 1, 'notes' => 'Please review my corrected identity.',
+        ])->assertSessionHasNoErrors();
+        $request->refresh();
+        $this->review($request, 'approved');
+        $this->actingAs($this->freelancer)->patch(route('profile.update'), [
+            'name' => 'Corrected name', 'email' => 'changed-email@example.com',
+        ])->assertSessionHasNoErrors();
+        $this->assertSame('approved', $request->fresh()->status);
+    }
 }

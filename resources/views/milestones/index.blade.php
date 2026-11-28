@@ -25,8 +25,10 @@
                     </div>
                     <div class="flex items-center gap-4">
                         <a href="{{ route('projects.show', $project) }}" class="text-sm text-gray-600 hover:underline">Back to project</a>
+                        @can('update', $project)
                         <a href="{{ route('projects.milestones.create', $project) }}"
                            class="inline-flex items-center px-4 py-2 bg-gray-800 text-white text-xs font-semibold uppercase tracking-widest rounded-md hover:bg-gray-700">Add milestone</a>
+                        @endcan
                     </div>
                 </div>
                 <div class="w-full bg-gray-200 rounded-full h-2">
@@ -60,12 +62,14 @@
                                 <td class="px-4 py-3 text-gray-600">{{ $progressByMilestone[$m->id] }}%</td>
                                 <td class="px-4 py-3 text-gray-600">{{ $m->dependencies->pluck('title')->join(', ') ?: '-' }}</td>
                                 <td class="px-4 py-3 text-right whitespace-nowrap">
+                                    @can('update', $project)
                                     <a href="{{ route('projects.milestones.edit', [$project, $m]) }}" class="text-indigo-600 hover:underline">Edit</a>
                                     <form method="POST" action="{{ route('projects.milestones.destroy', [$project, $m]) }}" class="inline"
                                           onsubmit="return confirm('Delete this milestone?')">
                                         @csrf @method('DELETE')
                                         <button type="submit" class="ml-3 text-red-600 hover:underline">Delete</button>
                                     </form>
+                                    @endcan
                                 </td>
                             </tr>
                         @empty

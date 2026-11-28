@@ -33,9 +33,9 @@
                     <p class="mt-4 text-gray-700 whitespace-pre-line">{{ $user->freelancerProfile->bio }}</p>
                 @endif
 
-                @if(!$isOwnProfile && $viewer)
+                @if(!$isOwnProfile && $viewer && $user->freelancerProfile?->portfolioItems->isNotEmpty())
                     <div class="mt-4">
-                        <a href="{{ route('portfolio.index') }}" class="text-sm text-indigo-600 hover:underline">
+                        <a href="{{ route('freelancers.show', $user) }}#portfolio" class="text-sm text-indigo-600 hover:underline">
                             View their portfolio ↓
                         </a>
                     </div>
@@ -100,7 +100,7 @@
 
             {{-- ── Portfolio items ──────────────────────────────────────────── --}}
             @if($user->freelancerProfile && $user->freelancerProfile->portfolioItems->isNotEmpty())
-            <div class="bg-white shadow rounded-lg p-6">
+            <div id="portfolio" class="bg-white shadow rounded-lg p-6">
                 <h3 class="font-semibold text-gray-700 mb-4">Portfolio</h3>
                 <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach($user->freelancerProfile->portfolioItems as $item)

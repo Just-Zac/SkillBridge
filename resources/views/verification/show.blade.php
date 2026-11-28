@@ -7,7 +7,7 @@
         <h3 class="text-lg font-semibold">{{ \App\Models\VerificationRequest::STATUSES[$verificationRequest->status] }}</h3>
         <p class="text-sm text-gray-600">Submission {{ $verificationRequest->submission }} · {{ $verificationRequest->submitted_at->format('M j, Y H:i') }}</p>
         <p class="whitespace-pre-line">{{ $verificationRequest->notes }}</p>
-        @if(auth()->id() === $verificationRequest->user_id && in_array($verificationRequest->status, ['rejected', 'more_information']))
+        @if(auth()->id() === $verificationRequest->user_id && in_array($verificationRequest->status, ['rejected', 'more_information', 'reverification_required']))
             <a class="inline-block bg-indigo-600 text-white px-4 py-2 rounded" href="{{ route('verification.create', ['kind' => $verificationRequest->kind]) }}">Add information and resubmit</a>
         @endif
     </section>
@@ -50,7 +50,7 @@
                         <option value="">Choose a decision</option>
                         @foreach(['approved', 'rejected', 'more_information'] as $status)<option value="{{ $status }}" @selected(old('decision') === $status)>{{ \App\Models\VerificationRequest::STATUSES[$status] }}</option>@endforeach
                     </select></div>
-                    <div><label for="reason" class="block font-medium">Reason for this decision</label><textarea id="reason" name="reason" required minlength="10" maxlength="3000" rows="4" class="w-full rounded border-gray-300">{{ old('reason') }}</textarea></div>
+                    <div><label for="reason" class="block font-medium">Reason for this decision</label><textarea id="reason" name="reason" required minlength="10" maxlength="3000" rows="4" class="w-full rounded border-gray-300">{{ is_string(old('reason')) ? old('reason') : '' }}</textarea></div>
                     <button class="bg-indigo-600 text-white px-4 py-2 rounded">Record decision</button>
                 </form>
             </section>

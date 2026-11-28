@@ -10,7 +10,7 @@ class MilestoneRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true; // access is checked in the controller
+        return $this->user()->can('update', $this->route('project'));
     }
 
     public function rules(): array
@@ -23,7 +23,7 @@ class MilestoneRequest extends FormRequest
             'due_date' => ['required', 'date'],
             'status' => ['required', Rule::in(Milestone::STATUSES)],
             'dependencies' => ['nullable', 'array'],
-            'dependencies.*' => ['integer', 'exists:milestones,id'],
+            'dependencies.*' => ['integer', 'distinct', Rule::exists('milestones', 'id')->where('project_id', $this->route('project')->id)],
         ];
     }
 }

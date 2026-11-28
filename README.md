@@ -30,6 +30,8 @@ R19 evidence accepts PDF/JPG/PNG, at most five documents of 2 MB each and 7 MB c
 Portfolio evidence is copied at submission, including its attachment, so later portfolio edits or deletion do not alter the reviewed snapshot.
 Only the applicant and admins can view or download evidence. Public profiles show approved badge categories only.
 Review decisions are retained per submission; stale reviews and duplicate submissions are rejected.
+Changing a profile name pauses pending or approved identity verification and requires a new review. Previous evidence and decisions remain available; portfolio approval is unaffected.
+Milestone management is restricted to the owning client. Other authenticated users can view progress, and milestone dependencies must belong to the same project.
 
 ### Try the verification workflow
 

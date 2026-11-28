@@ -13,7 +13,7 @@ class VerificationRequest extends Model
 
     public const KINDS = ['identity' => 'Identity', 'portfolio' => 'Portfolio'];
 
-    public const STATUSES = ['pending' => 'Pending review', 'more_information' => 'More information requested', 'rejected' => 'Rejected', 'approved' => 'Approved'];
+    public const STATUSES = ['pending' => 'Pending review', 'more_information' => 'More information requested', 'rejected' => 'Rejected', 'approved' => 'Approved', 'reverification_required' => 'Name changed — new identity review required'];
 
     protected $fillable = ['kind', 'status', 'submission', 'notes', 'submitted_at'];
 

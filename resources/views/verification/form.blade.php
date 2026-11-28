@@ -14,7 +14,7 @@
             <input type="hidden" name="kind" value="{{ $kind }}">
             <input type="hidden" name="submission" value="{{ $verificationRequest?->submission ?? 0 }}">
             <div><label for="notes" class="block font-medium">Supporting explanation</label>
-                <textarea id="notes" name="notes" rows="5" required minlength="10" maxlength="3000" class="w-full border-gray-300 rounded">{{ old('notes') }}</textarea>
+                <textarea id="notes" name="notes" rows="5" required minlength="10" maxlength="3000" class="w-full border-gray-300 rounded">{{ is_string(old('notes')) ? old('notes') : '' }}</textarea>
             </div>
             <div><label for="documents" class="block font-medium">Supporting documents</label>
                 <input id="documents" type="file" name="documents[]" multiple accept=".pdf,.jpg,.jpeg,.png" class="block w-full mt-2">
@@ -22,7 +22,7 @@
             @if($kind === 'portfolio')
                 <fieldset class="space-y-2"><legend class="font-medium">Link your portfolio items</legend>
                     @forelse($portfolioItems as $item)
-                        <label class="flex items-center gap-2"><input type="checkbox" name="portfolio_item_ids[]" value="{{ $item->id }}" @checked(in_array($item->id, old('portfolio_item_ids', [])))>{{ $item->title }}</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" name="portfolio_item_ids[]" value="{{ $item->id }}" @checked(in_array($item->id, (array) old('portfolio_item_ids', [])))>{{ $item->title }}</label>
                     @empty
                         <p class="text-gray-600">No portfolio items yet. <a href="{{ route('portfolio.create') }}" class="text-indigo-700 underline">Add portfolio work</a> or upload a certificate.</p>
                     @endforelse
