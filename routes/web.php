@@ -11,6 +11,8 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectDiscoveryController;
 use App\Http\Controllers\SkillEndorsementController;
+use App\Http\Controllers\VerificationController;
+use App\Http\Controllers\VerificationReviewController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -29,6 +31,14 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
+
+    Route::get('/verification', [VerificationController::class, 'index'])->name('verification.index');
+    Route::get('/verification/create', [VerificationController::class, 'create'])->name('verification.create');
+    Route::post('/verification', [VerificationController::class, 'store'])->middleware('throttle:10,1')->name('verification.store');
+    Route::get('/verification/{verificationRequest}', [VerificationController::class, 'show'])->name('verification.show');
+    Route::get('/verification/{verificationRequest}/evidence/{evidence}', [VerificationController::class, 'download'])->name('verification.evidence');
+    Route::get('/admin/verification', [VerificationReviewController::class, 'index'])->name('admin.verification.index');
+    Route::post('/admin/verification/{verificationRequest}/decision', [VerificationReviewController::class, 'store'])->name('verification.review');
 
     Route::get('/messages', [MessageController::class, 'index'])->name('messages.index');
     Route::get('/messages/create', [MessageController::class, 'create'])->name('messages.create');

@@ -23,14 +23,15 @@ class FreelancerPublicProfileController extends Controller
             'userSkills.endorsements.endorser',
         ]);
 
-        $viewer           = $request->user();
-        $proficiencyOpts  = config('skillbridge.proficiency_levels');
-        $portfolioTypes   = config('skillbridge.portfolio_types');
-        $isOwnProfile     = $viewer && $viewer->id === $user->id;
+        $viewer = $request->user();
+        $proficiencyOpts = config('skillbridge.proficiency_levels');
+        $portfolioTypes = config('skillbridge.portfolio_types');
+        $isOwnProfile = $viewer && $viewer->id === $user->id;
+        $verifiedKinds = $user->verificationRequests()->where('status', 'approved')->pluck('kind');
 
         // For each user_skill, check if the current viewer already endorsed it
         $myEndorsements = [];
-        if ($viewer && !$isOwnProfile) {
+        if ($viewer && ! $isOwnProfile) {
             $myEndorsements = SkillEndorsement::where('endorsed_by_id', $viewer->id)
                 ->whereIn('user_skill_id', $user->userSkills->pluck('id'))
                 ->pluck('id', 'user_skill_id')
@@ -39,8 +40,7 @@ class FreelancerPublicProfileController extends Controller
 
         return view('freelancer.public-profile', compact(
             'user', 'viewer', 'isOwnProfile',
-            'proficiencyOpts', 'portfolioTypes', 'myEndorsements'
+            'proficiencyOpts', 'portfolioTypes', 'myEndorsements', 'verifiedKinds'
         ));
     }
 }
-

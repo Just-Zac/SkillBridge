@@ -88,7 +88,7 @@ class NotificationCenterTest extends TestCase
             $second = $service->send($user, $type, 'Event '.$type, '/projects/1', 'event:1');
             $this->assertSame($first->id, $second->id);
         }
-        $this->assertSame(5, $user->notifications()->count());
+        $this->assertSame(count(NotificationPreference::TYPES), $user->notifications()->count());
         $this->actingAs($user)->get('/notifications')->assertOk()->assertSee('Event task_assignments')->assertSee('Event review_requests')->assertSee('Event proposals');
     }
 

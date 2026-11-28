@@ -15,6 +15,9 @@
             {{-- ── Profile header ───────────────────────────────────────────── --}}
             <div class="bg-white shadow rounded-lg p-6">
                 <h2 class="text-2xl font-bold text-gray-800">{{ $user->name }}</h2>
+                @foreach($verifiedKinds as $kind)
+                    <span class="inline-block mt-2 rounded-full bg-green-100 text-green-800 px-3 py-1 text-sm font-semibold">{{ \App\Models\VerificationRequest::KINDS[$kind] }} verified</span>
+                @endforeach
                 @if($user->freelancerProfile?->headline)
                     <p class="text-indigo-600 mt-1">{{ $user->freelancerProfile->headline }}</p>
                 @endif
