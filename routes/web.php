@@ -3,6 +3,7 @@
 use App\Http\Controllers\FreelancerProfileController;
 use App\Http\Controllers\FreelancerPublicProfileController;
 use App\Http\Controllers\LandingController;
+use App\Http\Controllers\MatchingController;
 use App\Http\Controllers\MessageController;
 use App\Http\Controllers\MilestoneController;
 use App\Http\Controllers\NotificationController;
@@ -10,6 +11,7 @@ use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectDiscoveryController;
+use App\Http\Controllers\SavedSearchController;
 use App\Http\Controllers\SkillEndorsementController;
 use App\Http\Controllers\VerificationController;
 use App\Http\Controllers\VerificationReviewController;
@@ -74,6 +76,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/projects/{project}/edit', [ProjectController::class, 'edit'])->name('projects.edit');
     Route::patch('/projects/{project}', [ProjectController::class, 'update'])->name('projects.update');
     Route::patch('/projects/{project}/close', [ProjectController::class, 'close'])->name('projects.close');
+    Route::get('/projects/{project}/matches', [MatchingController::class, 'index'])->name('projects.matches.index');
 
     // Client's own project list (separate from discovery)
     Route::get('/my-projects', [ProjectController::class, 'index'])->name('my-projects.index');
@@ -96,6 +99,13 @@ Route::middleware('auth')->group(function () {
 
     // ── Public freelancer profiles ────────────────────────────────────────────
     Route::get('/freelancers/{user}', [FreelancerPublicProfileController::class, 'show'])->name('freelancers.show');
+
+    // ── Saved searches (freelancer) ───────────────────────────────────────────
+    Route::resource('saved-searches', SavedSearchController::class)
+        ->only(['index', 'store', 'update', 'destroy'])
+        ->parameters(['saved-searches' => 'savedSearch']);
+    Route::patch('/saved-searches/{savedSearch}/toggle', [SavedSearchController::class, 'toggle'])
+        ->name('saved-searches.toggle');
 });
 
 require __DIR__.'/auth.php';

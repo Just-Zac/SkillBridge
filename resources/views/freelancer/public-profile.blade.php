@@ -1,3 +1,4 @@
+{{-- FEATURE: SHARED-BASE | Roles, skills, projects, profiles | OWNER: Adiyat Shaik --}}
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
@@ -27,6 +28,9 @@
                     @endif
                     @if($user->freelancerProfile?->availability)
                         <span>🕐 {{ config('skillbridge.availability_options')[$user->freelancerProfile->availability] ?? $user->freelancerProfile->availability }}</span>
+                    @endif
+                    @if($user->freelancerProfile)
+                        <span>💼 {{ $user->freelancerProfile->years_experience ?? 0 }} yr(s) experience</span>
                     @endif
                 </div>
                 @if($user->freelancerProfile?->bio)

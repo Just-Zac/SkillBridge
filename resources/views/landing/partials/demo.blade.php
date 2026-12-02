@@ -1,3 +1,4 @@
+{{-- FEATURE: LANDING-PAGE (not counted) | Landing page | OWNER: Adiyat Shaik --}}
 <!-- INTERACTIVE DEMO PANEL (Alpine.js Powered Match Simulator) -->
 <section class="max-w-7xl mx-auto px-6 py-12" id="match-score">
     <div class="bg-[#111111] border border-[#1F1F1F] rounded-2xl p-8 md:p-12 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">

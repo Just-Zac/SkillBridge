@@ -40,6 +40,9 @@
                             <x-nav-link :href="route('freelancer.profile.edit')" :active="request()->routeIs('freelancer.profile.*')">
                                 {{ __('My Profile') }}
                             </x-nav-link>
+                            <x-nav-link :href="route('saved-searches.index')" :active="request()->routeIs('saved-searches.*')">
+                                {{ __('Saved Searches') }}
+                            </x-nav-link>
                         @endif
                     @endauth
                 </div>
@@ -138,6 +141,9 @@
                     </x-responsive-nav-link>
                     <x-responsive-nav-link :href="route('freelancer.profile.edit')" :active="request()->routeIs('freelancer.profile.*')">
                         {{ __('My Profile') }}
+                    </x-responsive-nav-link>
+                    <x-responsive-nav-link :href="route('saved-searches.index')" :active="request()->routeIs('saved-searches.*')">
+                        {{ __('Saved Searches') }}
                     </x-responsive-nav-link>
                 @endif
             @endauth

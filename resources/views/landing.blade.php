@@ -1,3 +1,4 @@
+{{-- FEATURE: LANDING-PAGE (not counted) | Landing page | OWNER: Adiyat Shaik --}}
 <x-landing-layout title="SkillBridge — High-Velocity Talent Intelligence">
     {{-- Navigation Bar --}}
     @include('landing.partials.nav')

@@ -6,6 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * FEATURE: SHARED-BASE | Roles, skills, projects, profiles | OWNER: Adiyat Shaik
+ */
 class Skill extends Model
 {
     protected $fillable = ['name', 'category'];

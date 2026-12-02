@@ -1,3 +1,4 @@
+{{-- FEATURE: SHARED-BASE | Roles, skills, projects, profiles | OWNER: Adiyat Shaik --}}
 <x-app-layout>
     <x-slot name="header">
         <div class="flex items-center justify-between">
@@ -6,6 +7,10 @@
             </h2>
             @can('update', $project)
                 <div class="flex gap-2">
+                    @can('findMatches', $project)
+                        <a href="{{ route('projects.matches.index', $project) }}"
+                           class="px-4 py-2 bg-emerald-600 text-white text-sm rounded-md hover:bg-emerald-700">Find matching freelancers</a>
+                    @endcan
                     <a href="{{ route('projects.edit', $project) }}"
                        class="px-4 py-2 bg-indigo-600 text-white text-sm rounded-md hover:bg-indigo-700">Edit</a>
                     @if($project->status === 'open')

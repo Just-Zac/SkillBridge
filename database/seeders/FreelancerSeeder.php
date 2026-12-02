@@ -1,9 +1,11 @@
 <?php
+// FEATURE: SHARED-BASE | Roles, skills, projects, profiles | OWNER: Adiyat Shaik
 
 namespace Database\Seeders;
 
 use App\Models\FreelancerProfile;
 use App\Models\PortfolioItem;
+use App\Models\SavedSearch;
 use App\Models\Skill;
 use App\Models\SkillEndorsement;
 use App\Models\User;
@@ -34,13 +36,14 @@ class FreelancerSeeder extends Seeder
             ]
         );
 
-        $profile1 = FreelancerProfile::firstOrCreate(
+        $profile1 = FreelancerProfile::updateOrCreate(
             ['user_id' => $f1->id],
             [
-                'headline'    => 'Full-Stack Laravel & Vue Developer',
-                'bio'         => 'I build modern web applications with Laravel and Vue.js. 5+ years of experience delivering clean, well-tested code.',
-                'hourly_rate' => 65.00,
-                'availability'=> 'full_time',
+                'headline'         => 'Full-Stack Laravel & Vue Developer',
+                'bio'              => 'I build modern web applications with Laravel and Vue.js. 6+ years of experience delivering clean, well-tested code.',
+                'hourly_rate'      => 1200.00,
+                'availability'     => 'full_time',
+                'years_experience' => 6,
             ]
         );
 
@@ -88,13 +91,14 @@ class FreelancerSeeder extends Seeder
             ]
         );
 
-        $profile2 = FreelancerProfile::firstOrCreate(
+        $profile2 = FreelancerProfile::updateOrCreate(
             ['user_id' => $f2->id],
             [
-                'headline'    => 'UI/UX Designer & React Developer',
-                'bio'         => 'I craft beautiful, user-centred interfaces and bring them to life with React.',
-                'hourly_rate' => 55.00,
-                'availability'=> 'part_time',
+                'headline'         => 'UI/UX Designer & React Developer',
+                'bio'              => 'I craft beautiful, user-centred interfaces and bring them to life with React.',
+                'hourly_rate'      => 850.00,
+                'availability'     => 'part_time',
+                'years_experience' => 3,
             ]
         );
 
@@ -149,7 +153,17 @@ class FreelancerSeeder extends Seeder
 
         SkillEndorsement::firstOrCreate(
             ['user_skill_id' => $us2_figma->id, 'endorsed_by_id' => $f1->id],
-            ['note' => 'Bob's Figma files are incredibly well organised.']
+            ['note' => 'Bob\'s Figma files are incredibly well organised.']
+        );
+
+        // ── Sample Saved Searches for freelancer1 ─────────────────────────────
+        SavedSearch::firstOrCreate(
+            ['user_id' => $f1->id, 'name' => 'Remote Web Dev (৳30k+)'],
+            [
+                'criteria'        => ['category' => 'web_development', 'budget_min' => '30000', 'work_arrangement' => 'remote'],
+                'is_active'       => true,
+                'last_checked_at' => now(),
+            ]
         );
     }
 }

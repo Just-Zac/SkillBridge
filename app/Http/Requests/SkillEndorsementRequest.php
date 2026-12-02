@@ -5,6 +5,9 @@ namespace App\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
+/**
+ * FEATURE: F3 | Portfolio and evidence management | OWNER: Adiyat Shaik
+ */
 class SkillEndorsementRequest extends FormRequest
 {
     public function authorize(): bool

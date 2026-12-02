@@ -1,3 +1,4 @@
+{{-- FEATURE: SHARED-BASE | Roles, skills, projects, profiles | OWNER: Adiyat Shaik --}}
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">My Projects</h2>
@@ -44,6 +45,8 @@
                                 </div>
                             </div>
                             <div class="flex gap-2 shrink-0">
+                                <a href="{{ route('projects.matches.index', $project) }}"
+                                   class="px-3 py-1 text-sm bg-emerald-600 text-white rounded hover:bg-emerald-700">Find matching freelancers</a>
                                 <a href="{{ route('projects.edit', $project) }}"
                                    class="px-3 py-1 text-sm border border-gray-300 rounded hover:bg-gray-50">Edit</a>
                                 <a href="{{ route('projects.show', $project) }}"

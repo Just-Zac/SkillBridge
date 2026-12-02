@@ -1,3 +1,4 @@
+{{-- FEATURE: LANDING-PAGE (not counted) | Landing page | OWNER: Adiyat Shaik --}}
 <!-- HERO SECTION -->
 <section class="max-w-7xl mx-auto px-6 pt-16 pb-12 text-center flex flex-col items-center">
     <!-- Skill-Based Matching Pill Badge -->

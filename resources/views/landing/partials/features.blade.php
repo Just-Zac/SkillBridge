@@ -1,3 +1,4 @@
+{{-- FEATURE: LANDING-PAGE (not counted) | Landing page | OWNER: Adiyat Shaik --}}
 <!-- "THE PLATFORM" / FEATURES SECTION -->
 <section class="max-w-7xl mx-auto px-6 py-20" id="features">
     <!-- Section Header -->

@@ -1,3 +1,4 @@
+{{-- FEATURE: LANDING-PAGE (not counted) | Landing page | OWNER: Adiyat Shaik --}}
 <!-- FINAL CALL-TO-ACTION CARD -->
 <section class="max-w-7xl mx-auto px-6 py-12">
     <div class="bg-[#111111] border border-[#222222] rounded-2xl p-12 md:p-16 text-center relative overflow-hidden my-8">

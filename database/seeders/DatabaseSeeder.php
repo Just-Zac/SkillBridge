@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,11 +16,32 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Demo client account
+        User::firstOrCreate(
+            ['email' => 'client@example.com'],
+            [
+                'name'              => 'Demo Client',
+                'password'          => Hash::make('password'),
+                'role'              => 'client',
+                'email_verified_at' => now(),
+            ]
+        );
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        // Demo admin account
+        User::firstOrCreate(
+            ['email' => 'admin@example.com'],
+            [
+                'name'              => 'Platform Admin',
+                'password'          => Hash::make('password'),
+                'role'              => 'admin',
+                'email_verified_at' => now(),
+            ]
+        );
+
+        $this->call([
+            SkillSeeder::class,
+            FreelancerSeeder::class,
+            ProjectSeeder::class,
         ]);
     }
 }
