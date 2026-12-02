@@ -3,12 +3,16 @@
 use App\Http\Controllers\FreelancerProfileController;
 use App\Http\Controllers\FreelancerPublicProfileController;
 use App\Http\Controllers\LandingController;
+use App\Http\Controllers\MessageController;
 use App\Http\Controllers\MilestoneController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectDiscoveryController;
 use App\Http\Controllers\SkillEndorsementController;
+use App\Http\Controllers\VerificationController;
+use App\Http\Controllers\VerificationReviewController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -27,6 +31,31 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
+
+    Route::get('/verification', [VerificationController::class, 'index'])->name('verification.index');
+    Route::get('/verification/create', [VerificationController::class, 'create'])->name('verification.create');
+    Route::post('/verification', [VerificationController::class, 'store'])->middleware('throttle:10,1')->name('verification.store');
+    Route::get('/verification/{verificationRequest}', [VerificationController::class, 'show'])->name('verification.show');
+    Route::get('/verification/{verificationRequest}/evidence/{evidence}', [VerificationController::class, 'download'])->name('verification.evidence');
+    Route::get('/admin/verification', [VerificationReviewController::class, 'index'])->name('admin.verification.index');
+    Route::post('/admin/verification/{verificationRequest}/decision', [VerificationReviewController::class, 'store'])->name('verification.review');
+
+    Route::get('/messages', [MessageController::class, 'index'])->name('messages.index');
+    Route::get('/messages/create', [MessageController::class, 'create'])->name('messages.create');
+    Route::post('/messages', [MessageController::class, 'store'])->middleware('throttle:30,1')->name('messages.store');
+    Route::get('/messages/{conversation}', [MessageController::class, 'show'])->name('messages.show');
+    Route::get('/messages/{conversation}/poll', [MessageController::class, 'show'])->name('messages.poll');
+    Route::post('/messages/{conversation}', [MessageController::class, 'send'])->middleware('throttle:30,1')->name('messages.send');
+    Route::patch('/messages/{conversation}/{message}', [MessageController::class, 'update'])->name('messages.update');
+    Route::delete('/messages/{conversation}/{message}', [MessageController::class, 'destroy'])->name('messages.destroy');
+
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::get('/notifications/poll', [NotificationController::class, 'index'])->name('notifications.poll');
+    Route::get('/notifications/count', [NotificationController::class, 'count'])->name('notifications.count');
+    Route::get('/notifications/preferences', [NotificationController::class, 'preferences'])->name('notifications.preferences');
+    Route::patch('/notifications/preferences', [NotificationController::class, 'updatePreferences'])->name('notifications.preferences.update');
+    Route::patch('/notifications/read-all', [NotificationController::class, 'readAll'])->name('notifications.read-all');
+    Route::patch('/notifications/{notification}/read', [NotificationController::class, 'read'])->name('notifications.read');
 
     // ── Breeze profile ────────────────────────────────────────────────────────
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -69,4 +98,4 @@ Route::middleware('auth')->group(function () {
     Route::get('/freelancers/{user}', [FreelancerPublicProfileController::class, 'show'])->name('freelancers.show');
 });
 
-require __DIR__ . '/auth.php';
+require __DIR__.'/auth.php';
