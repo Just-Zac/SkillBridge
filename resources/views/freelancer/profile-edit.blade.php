@@ -38,12 +38,18 @@
                                       class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
                                       placeholder="Tell clients about yourself...">{{ old('bio', $profile->bio) }}</textarea>
                         </div>
-                        <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="grid sm:grid-cols-3 gap-4">
                             <div>
-                                <x-input-label for="hourly_rate" value="Hourly Rate (Taka)" />
+                                <x-input-label for="hourly_rate" value="Hourly Rate (৳)" />
                                 <x-text-input id="hourly_rate" name="hourly_rate" type="number" min="0" step="0.01"
                                               class="mt-1 block w-full"
                                               :value="old('hourly_rate', $profile->hourly_rate)" />
+                            </div>
+                            <div>
+                                <x-input-label for="years_experience" value="Years of Experience" />
+                                <x-text-input id="years_experience" name="years_experience" type="number" min="0" max="60"
+                                              class="mt-1 block w-full"
+                                              :value="old('years_experience', $profile->years_experience ?? 0)" />
                             </div>
                             <div>
                                 <x-input-label for="availability" value="Availability" />

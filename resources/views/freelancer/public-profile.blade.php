@@ -28,6 +28,9 @@
                     @if($user->freelancerProfile?->availability)
                         <span>🕐 {{ config('skillbridge.availability_options')[$user->freelancerProfile->availability] ?? $user->freelancerProfile->availability }}</span>
                     @endif
+                    @if($user->freelancerProfile)
+                        <span>💼 {{ $user->freelancerProfile->years_experience ?? 0 }} yr(s) experience</span>
+                    @endif
                 </div>
                 @if($user->freelancerProfile?->bio)
                     <p class="mt-4 text-gray-700 whitespace-pre-line">{{ $user->freelancerProfile->bio }}</p>

@@ -3,6 +3,7 @@
 use App\Http\Controllers\FreelancerProfileController;
 use App\Http\Controllers\FreelancerPublicProfileController;
 use App\Http\Controllers\LandingController;
+use App\Http\Controllers\MatchingController;
 use App\Http\Controllers\MessageController;
 use App\Http\Controllers\MilestoneController;
 use App\Http\Controllers\NotificationController;
@@ -75,6 +76,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/projects/{project}/edit', [ProjectController::class, 'edit'])->name('projects.edit');
     Route::patch('/projects/{project}', [ProjectController::class, 'update'])->name('projects.update');
     Route::patch('/projects/{project}/close', [ProjectController::class, 'close'])->name('projects.close');
+    Route::get('/projects/{project}/matches', [MatchingController::class, 'index'])->name('projects.matches.index');
 
     // Client's own project list (separate from discovery)
     Route::get('/my-projects', [ProjectController::class, 'index'])->name('my-projects.index');

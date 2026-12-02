@@ -80,7 +80,18 @@ return [
     'roles' => ['client', 'freelancer', 'admin'],
 
     'registration_roles' => ['client', 'freelancer'],
-    
+
+    /*
+    | Weighted scoring factors for F1 (Skill-based freelancer matching). Sum = 100.
+    */
+    'matching_weights' => [
+        'skills'       => 40,
+        'experience'   => 15,
+        'portfolio'    => 15,
+        'availability' => 10,
+        'budget'       => 10,
+        'preferences'  => 10,
+    ],
 
 ];
 

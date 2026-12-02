@@ -42,10 +42,11 @@ class FreelancerProfileController extends Controller
         abort_unless($user->isFreelancer(), 403);
 
         $data = $request->validate([
-            'headline'    => ['nullable', 'string', 'max:255'],
-            'bio'         => ['nullable', 'string'],
-            'hourly_rate' => ['nullable', 'numeric', 'min:0'],
-            'availability'=> ['nullable', 'in:' . implode(',', array_keys(config('skillbridge.availability_options')))],
+            'headline'         => ['nullable', 'string', 'max:255'],
+            'bio'              => ['nullable', 'string'],
+            'hourly_rate'      => ['nullable', 'numeric', 'min:0'],
+            'availability'     => ['nullable', 'in:' . implode(',', array_keys(config('skillbridge.availability_options')))],
+            'years_experience' => ['nullable', 'integer', 'min:0', 'max:60'],
         ]);
 
         $profile = $user->freelancerProfile

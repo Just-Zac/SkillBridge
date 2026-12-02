@@ -54,5 +54,13 @@ class ProjectPolicy
     {
         return $user->isClient() && $user->id === $project->client_id;
     }
+
+    /**
+     * Only the owning client may view matching freelancers for their project.
+     */
+    public function findMatches(User $user, Project $project): bool
+    {
+        return $user->isClient() && $user->id === $project->client_id;
+    }
 }
 
