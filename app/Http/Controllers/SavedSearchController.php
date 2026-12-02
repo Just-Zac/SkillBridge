@@ -10,6 +10,9 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+/**
+ * FEATURE: F5 | Saved searches and opportunity alerts | OWNER: Adiyat Shaik
+ */
 class SavedSearchController extends Controller
 {
     public function __construct(private readonly SavedSearchService $savedSearchService)

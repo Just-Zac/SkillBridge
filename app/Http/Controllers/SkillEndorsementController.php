@@ -7,6 +7,9 @@ use App\Models\SkillEndorsement;
 use App\Models\UserSkill;
 use Illuminate\Http\RedirectResponse;
 
+/**
+ * FEATURE: F3 | Portfolio and evidence management | OWNER: Adiyat Shaik
+ */
 class SkillEndorsementController extends Controller
 {
     /**

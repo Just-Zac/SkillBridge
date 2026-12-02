@@ -5,6 +5,9 @@ namespace App\Policies;
 use App\Models\PortfolioItem;
 use App\Models\User;
 
+/**
+ * FEATURE: F3 | Portfolio and evidence management | OWNER: Adiyat Shaik
+ */
 class PortfolioItemPolicy
 {
     /**

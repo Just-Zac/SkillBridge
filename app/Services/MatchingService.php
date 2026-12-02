@@ -7,6 +7,9 @@ use App\Models\User;
 use App\Models\VerificationRequest;
 use Illuminate\Support\Collection;
 
+/**
+ * FEATURE: F1 | Skill-based freelancer matching | OWNER: Adiyat Shaik
+ */
 class MatchingService
 {
     /**

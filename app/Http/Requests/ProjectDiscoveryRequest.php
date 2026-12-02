@@ -5,6 +5,9 @@ namespace App\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
+/**
+ * FEATURE: F4 | Advanced project discovery | OWNER: Adiyat Shaik
+ */
 class ProjectDiscoveryRequest extends FormRequest
 {
     public function authorize(): bool

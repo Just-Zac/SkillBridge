@@ -1,3 +1,4 @@
+{{-- FEATURE: LANDING-PAGE (not counted) | Landing page | OWNER: Adiyat Shaik --}}
 <!DOCTYPE html>
 <html class="dark" lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>

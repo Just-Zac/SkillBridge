@@ -4,6 +4,9 @@ namespace App\Services;
 
 use App\Models\SavedSearch;
 
+/**
+ * FEATURE: F5 | Saved searches and opportunity alerts | OWNER: Adiyat Shaik
+ */
 class SavedSearchService
 {
     public function __construct(

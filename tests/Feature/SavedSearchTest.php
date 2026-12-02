@@ -11,6 +11,9 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Mockery;
 use Tests\TestCase;
 
+/**
+ * FEATURE: F5 | Saved searches and opportunity alerts | OWNER: Adiyat Shaik
+ */
 class SavedSearchTest extends TestCase
 {
     use RefreshDatabase;

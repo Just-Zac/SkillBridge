@@ -4,6 +4,9 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
+/**
+ * FEATURE: F5 | Saved searches and opportunity alerts | OWNER: Adiyat Shaik
+ */
 class UpdateSavedSearchRequest extends FormRequest
 {
     public function authorize(): bool

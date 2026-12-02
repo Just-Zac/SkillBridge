@@ -1,3 +1,4 @@
+{{-- FEATURE: SHARED-BASE | Roles, skills, projects, profiles | OWNER: Adiyat Shaik --}}
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">My Projects</h2>

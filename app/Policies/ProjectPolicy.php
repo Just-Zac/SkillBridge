@@ -5,6 +5,9 @@ namespace App\Policies;
 use App\Models\Project;
 use App\Models\User;
 
+/**
+ * FEATURE: SHARED-BASE | Roles, skills, projects, profiles | OWNER: Adiyat Shaik
+ */
 class ProjectPolicy
 {
     /**

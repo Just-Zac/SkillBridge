@@ -1,3 +1,4 @@
+{{-- FEATURE: LANDING-PAGE (not counted) | Landing page | OWNER: Adiyat Shaik --}}
 <!-- FOOTER (Shared Component: Footer) -->
 <footer class="w-full bg-surface-container-lowest border-t border-outline-variant/20">
     <div class="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row justify-between items-center gap-6 w-full">

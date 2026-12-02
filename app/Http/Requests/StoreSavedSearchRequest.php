@@ -7,6 +7,9 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 
+/**
+ * FEATURE: F5 | Saved searches and opportunity alerts | OWNER: Adiyat Shaik
+ */
 class StoreSavedSearchRequest extends FormRequest
 {
     public function authorize(): bool

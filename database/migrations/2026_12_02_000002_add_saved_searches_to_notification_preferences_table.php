@@ -1,4 +1,5 @@
 <?php
+// FEATURE: F5 | Saved searches and opportunity alerts | OWNER: Adiyat Shaik
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;

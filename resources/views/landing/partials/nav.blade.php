@@ -1,3 +1,4 @@
+{{-- FEATURE: LANDING-PAGE (not counted) | Landing page | OWNER: Adiyat Shaik --}}
 <!-- TOP NAVIGATION BAR (Shared Component: TopNavBar with Alpine.js Mobile Support) -->
 <header x-data="{ mobileMenuOpen: false }" class="docked full-width top-0 sticky z-50 bg-surface-container-lowest/80 backdrop-blur-md border-b border-outline-variant/30">
     <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between w-full">

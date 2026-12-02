@@ -7,6 +7,7 @@ use Illuminate\View\View;
 /**
  * LandingController handles displaying the public SkillBridge landing page.
  * Keeps business logic clean according to strict MVC principles.
+  * FEATURE: LANDING-PAGE (not counted) | Landing page | OWNER: Adiyat Shaik
  */
 class LandingController extends Controller
 {

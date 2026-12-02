@@ -1,3 +1,4 @@
+{{-- FEATURE: F5 | Saved searches and opportunity alerts | OWNER: Adiyat Shaik --}}
 <x-app-layout>
     <x-slot name="header">
         <div class="flex items-center justify-between">

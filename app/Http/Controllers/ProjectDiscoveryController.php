@@ -7,6 +7,9 @@ use App\Models\User;
 use App\Services\ProjectFilterService;
 use Illuminate\View\View;
 
+/**
+ * FEATURE: F4 | Advanced project discovery | OWNER: Adiyat Shaik
+ */
 class ProjectDiscoveryController extends Controller
 {
     public function __construct(private readonly ProjectFilterService $filterService)

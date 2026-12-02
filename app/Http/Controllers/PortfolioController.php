@@ -10,6 +10,9 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+/**
+ * FEATURE: F3 | Portfolio and evidence management | OWNER: Adiyat Shaik
+ */
 class PortfolioController extends Controller
 {
     public function __construct(private readonly PortfolioFileService $fileService)

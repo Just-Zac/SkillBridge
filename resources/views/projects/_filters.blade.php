@@ -1,3 +1,4 @@
+{{-- FEATURE: F4 | Advanced project discovery | OWNER: Adiyat Shaik --}}
 <form method="GET" action="{{ route('projects.index') }}"
       class="bg-white rounded-lg shadow p-4 space-y-4">
 

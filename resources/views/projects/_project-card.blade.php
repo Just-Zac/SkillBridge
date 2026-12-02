@@ -1,3 +1,4 @@
+{{-- FEATURE: F4 | Advanced project discovery | OWNER: Adiyat Shaik --}}
 <div class="bg-white rounded-lg shadow p-5 flex flex-col gap-3 hover:shadow-md transition">
 
     {{-- Header --}}

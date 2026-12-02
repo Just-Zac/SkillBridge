@@ -5,6 +5,9 @@ namespace App\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
+/**
+ * FEATURE: F1 | Skill-based freelancer matching | OWNER: Adiyat Shaik
+ */
 class MatchPreferencesRequest extends FormRequest
 {
     public function authorize(): bool
