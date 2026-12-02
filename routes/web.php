@@ -10,6 +10,7 @@ use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectDiscoveryController;
+use App\Http\Controllers\SavedSearchController;
 use App\Http\Controllers\SkillEndorsementController;
 use App\Http\Controllers\VerificationController;
 use App\Http\Controllers\VerificationReviewController;
@@ -96,6 +97,13 @@ Route::middleware('auth')->group(function () {
 
     // ── Public freelancer profiles ────────────────────────────────────────────
     Route::get('/freelancers/{user}', [FreelancerPublicProfileController::class, 'show'])->name('freelancers.show');
+
+    // ── Saved searches (freelancer) ───────────────────────────────────────────
+    Route::resource('saved-searches', SavedSearchController::class)
+        ->only(['index', 'store', 'update', 'destroy'])
+        ->parameters(['saved-searches' => 'savedSearch']);
+    Route::patch('/saved-searches/{savedSearch}/toggle', [SavedSearchController::class, 'toggle'])
+        ->name('saved-searches.toggle');
 });
 
 require __DIR__.'/auth.php';

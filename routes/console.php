@@ -10,3 +10,4 @@ Artisan::command('inspire', function () {
 
 Schedule::command('milestones:detect-overdue')->daily();
 Schedule::command('notifications:send-deadlines')->hourly()->withoutOverlapping();
+Schedule::command('saved-searches:send-alerts')->everyFiveMinutes()->withoutOverlapping();
