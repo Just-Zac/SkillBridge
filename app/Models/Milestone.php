@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Milestone extends Model
 {
@@ -33,5 +34,15 @@ class Milestone extends Model
     public function dependents()
     {
         return $this->belongsToMany(Milestone::class, 'milestone_dependencies', 'depends_on_id', 'milestone_id');
+    }
+
+    public function escrowLedgers(): HasMany
+    {
+        return $this->hasMany(EscrowLedger::class);
+    }
+
+    public function milestonePayments(): HasMany
+    {
+        return $this->hasMany(MilestonePayment::class);
     }
 }
