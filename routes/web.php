@@ -16,6 +16,7 @@ use App\Http\Controllers\SavedSearchController;
 use App\Http\Controllers\SkillEndorsementController;
 use App\Http\Controllers\VerificationController;
 use App\Http\Controllers\VerificationReviewController;
+use App\Http\Controllers\ReputationController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -64,6 +65,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    // Reputation Controller YeezyBoy
+    Route::get('/profile/reputation/{user?}', [ReputationController::class, 'show'])->name('profile.reputation');
+    Route::post('/profile/reputation/{user?}/recalculate', [ReputationController::class, 'recalculate'])->name('profile.reputation.recalculate');
+    Route::get('/admin/metrics', [ReputationController::class, 'adminMetrics'])->name('admin.metrics');
+
 
     // ── Project discovery (all authenticated users) ───────────────────────────
     // Registered BEFORE the client resource so /projects resolves here, not to index()
