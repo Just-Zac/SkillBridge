@@ -67,11 +67,15 @@
                         <x-dropdown-link :href="route('profile.edit')">
                             {{ __('Profile') }}
                         </x-dropdown-link>
+                        <x-dropdown-link :href="route('profile.reputation')">
+                            {{ __('Reputation') }}
+                        </x-dropdown-link>
                         <x-dropdown-link :href="route('messages.index')">Messages</x-dropdown-link>
                         @if(auth()->user()->isFreelancer())
                             <x-dropdown-link :href="route('verification.index')">Verification</x-dropdown-link>
                         @elseif(auth()->user()->isAdmin())
                             <x-dropdown-link :href="route('admin.verification.index')">Verification review queue</x-dropdown-link>
+                            <x-dropdown-link :href="route('admin.metrics')">{{ __('Admin Metrics') }}</x-dropdown-link>
                         @endif
                         <x-dropdown-link :href="route('notifications.index')">
                             Notifications
@@ -114,11 +118,15 @@
             <x-responsive-nav-link :href="route('projects.index')" :active="request()->routeIs('projects.index')">
                 {{ __('Browse Projects') }}
             </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('profile.reputation')" :active="request()->routeIs('profile.reputation')">
+                {{ __('Reputation') }}
+            </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('messages.index')" :active="request()->routeIs('messages.*')">Messages</x-responsive-nav-link>
             @if(auth()->user()->isFreelancer())
                 <x-responsive-nav-link :href="route('verification.index')" :active="request()->routeIs('verification.*')">Verification</x-responsive-nav-link>
             @elseif(auth()->user()->isAdmin())
                 <x-responsive-nav-link :href="route('admin.verification.index')" :active="request()->routeIs('admin.verification.*')">Verification review queue</x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.metrics')" :active="request()->routeIs('admin.metrics')">{{ __('Admin Metrics') }}</x-responsive-nav-link>
             @endif
             <x-responsive-nav-link :href="route('notifications.index')" :active="request()->routeIs('notifications.*')">
                 Notifications

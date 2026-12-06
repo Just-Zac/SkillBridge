@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\EscrowController;
 use App\Http\Controllers\FreelancerProfileController;
 use App\Http\Controllers\FreelancerPublicProfileController;
 use App\Http\Controllers\LandingController;
@@ -15,6 +16,7 @@ use App\Http\Controllers\SavedSearchController;
 use App\Http\Controllers\SkillEndorsementController;
 use App\Http\Controllers\VerificationController;
 use App\Http\Controllers\VerificationReviewController;
+use App\Http\Controllers\ReputationController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -64,6 +66,12 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
+    // Reputation Controller YeezyBoy
+    Route::get('/profile/reputation/{user?}', [ReputationController::class, 'show'])->name('profile.reputation');
+    Route::post('/profile/reputation/{user?}/recalculate', [ReputationController::class, 'recalculate'])->name('profile.reputation.recalculate');
+    Route::get('/admin/metrics', [ReputationController::class, 'adminMetrics'])->name('admin.metrics');
+
+
     // ── Project discovery (all authenticated users) ───────────────────────────
     // Registered BEFORE the client resource so /projects resolves here, not to index()
     Route::get('/projects', [ProjectDiscoveryController::class, 'index'])->name('projects.index');
@@ -83,6 +91,18 @@ Route::middleware('auth')->group(function () {
 
     // ── Milestones (Walid's module — untouched) ───────────────────────────────
     Route::resource('projects.milestones', MilestoneController::class)->except('show');
+
+    // ── Escrow & milestone payments (R11 / F11) ─────────────────────────────
+    Route::get('/projects/{project}/escrow', [EscrowController::class, 'show'])
+        ->name('projects.escrow.show');
+    Route::post('/projects/{project}/escrow/assign-freelancer', [EscrowController::class, 'assignFreelancer'])
+        ->name('projects.escrow.assign-freelancer');
+    Route::post('/projects/{project}/milestones/{milestone}/escrow/fund', [EscrowController::class, 'fund'])
+        ->name('projects.milestones.escrow.fund');
+    Route::post('/projects/{project}/milestones/{milestone}/escrow/release', [EscrowController::class, 'release'])
+        ->name('projects.milestones.escrow.release');
+    Route::post('/projects/{project}/milestones/{milestone}/escrow/refund', [EscrowController::class, 'refund'])
+        ->name('projects.milestones.escrow.refund');
 
     // ── Freelancer profile & skills ───────────────────────────────────────────
     Route::get('/freelancer/profile', [FreelancerProfileController::class, 'edit'])->name('freelancer.profile.edit');

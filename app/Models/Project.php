@@ -4,12 +4,14 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Project extends Model
 {
     protected $fillable = [
-        'client_id', 'title', 'description', 'budget', 'deadline', 'status',
+        'client_id', 'freelancer_id', 'title', 'description', 'budget', 'deadline', 'status',
         'category', 'experience_level', 'work_arrangement',
     ];
 
@@ -22,14 +24,24 @@ class Project extends Model
         ];
     }
 
-    public function client()
+    public function client(): BelongsTo
     {
         return $this->belongsTo(User::class, 'client_id');
     }
 
-    public function milestones()
+    public function freelancer(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'freelancer_id');
+    }
+
+    public function milestones(): HasMany
     {
         return $this->hasMany(Milestone::class);
+    }
+
+    public function escrowLedgers(): HasMany
+    {
+        return $this->hasMany(EscrowLedger::class);
     }
 
     /** Skills required for this project (pivot: project_skills). */

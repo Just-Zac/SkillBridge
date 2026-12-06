@@ -91,4 +91,25 @@ class User extends Authenticatable
     {
         return $this->hasMany(SavedSearch::class);
     }
+
+    public function profile(): HasOne
+    {
+        return $this->hasOne(UserProfile::class);
+    }
+
+    public function reviewsReceived(): HasMany
+    {
+        return $this->hasMany(Review::class, 'reviewee_id');
+    }
+
+    public function reviewsGiven(): HasMany
+    {
+        return $this->hasMany(Review::class, 'reviewer_id');
+    }
+
+    public function disputeOutcomes(): HasMany
+    {
+        return $this->hasMany(DisputeOutcome::class);
+    }
+    
 }
