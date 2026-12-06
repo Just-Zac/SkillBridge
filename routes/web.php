@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\EscrowController;
 use App\Http\Controllers\FreelancerProfileController;
 use App\Http\Controllers\FreelancerPublicProfileController;
 use App\Http\Controllers\LandingController;
@@ -83,6 +84,18 @@ Route::middleware('auth')->group(function () {
 
     // ── Milestones (Walid's module — untouched) ───────────────────────────────
     Route::resource('projects.milestones', MilestoneController::class)->except('show');
+
+    // ── Escrow & milestone payments (R11 / F11) ─────────────────────────────
+    Route::get('/projects/{project}/escrow', [EscrowController::class, 'show'])
+        ->name('projects.escrow.show');
+    Route::post('/projects/{project}/escrow/assign-freelancer', [EscrowController::class, 'assignFreelancer'])
+        ->name('projects.escrow.assign-freelancer');
+    Route::post('/projects/{project}/milestones/{milestone}/escrow/fund', [EscrowController::class, 'fund'])
+        ->name('projects.milestones.escrow.fund');
+    Route::post('/projects/{project}/milestones/{milestone}/escrow/release', [EscrowController::class, 'release'])
+        ->name('projects.milestones.escrow.release');
+    Route::post('/projects/{project}/milestones/{milestone}/escrow/refund', [EscrowController::class, 'refund'])
+        ->name('projects.milestones.escrow.refund');
 
     // ── Freelancer profile & skills ───────────────────────────────────────────
     Route::get('/freelancer/profile', [FreelancerProfileController::class, 'edit'])->name('freelancer.profile.edit');
