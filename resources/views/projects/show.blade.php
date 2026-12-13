@@ -138,6 +138,25 @@
                     Manage Escrow
                 </a>
             </div>
+
+            {{-- Invoices & expenses (R13 / F13) --}}
+            <div class="bg-white shadow rounded-lg p-6 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h3 class="font-semibold text-gray-700">Invoices &amp; Expenses</h3>
+                    <p class="text-sm text-gray-500">Generate invoices, record payments, and review operational expenses.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <a href="{{ route('projects.invoices.index', $project) }}"
+                       class="px-4 py-2 bg-indigo-600 text-white text-sm rounded-md hover:bg-indigo-700">
+                        {{ __('Invoices') }}
+                    </a>
+                    <a href="{{ route('projects.expenses.index', $project) }}"
+                       class="px-4 py-2 bg-gray-800 text-white text-sm rounded-md hover:bg-gray-700">
+                        {{ __('Expenses') }}
+                    </a>
+                </div>
+            </div>
+            
 	    {{-- Proposals link (Walid's module, F6) --}}
             @auth
                 @if(auth()->user()->isClient() && $project->client_id === auth()->id())
