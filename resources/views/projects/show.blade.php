@@ -156,6 +156,26 @@
                     </a>
                 </div>
             </div>
+
+            {{-- Post-project reviews (R14 / F14) --}}
+            <div class="bg-white shadow rounded-lg p-6 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h3 class="font-semibold text-gray-700">Project Reviews</h3>
+                    <p class="text-sm text-gray-500">Submit post-project ratings and view weighted feedback.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <a href="{{ route('projects.reviews.display', $project) }}"
+                       class="px-4 py-2 bg-gray-800 text-white text-sm rounded-md hover:bg-gray-700">
+                        {{ __('View Reviews') }}
+                    </a>
+                    @if(in_array($project->status, ['closed', 'completed'], true))
+                        <a href="{{ route('projects.reviews.create', $project) }}"
+                           class="px-4 py-2 bg-indigo-600 text-white text-sm rounded-md hover:bg-indigo-700">
+                            {{ __('Write Review') }}
+                        </a>
+                    @endif
+                </div>
+            </div>
             
 	    {{-- Proposals link (Walid's module, F6) --}}
             @auth
