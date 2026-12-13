@@ -18,6 +18,8 @@ use App\Http\Controllers\SkillEndorsementController;
 use App\Http\Controllers\VerificationController;
 use App\Http\Controllers\VerificationReviewController;
 use App\Http\Controllers\ReputationController;
+use App\Http\Controllers\ExpenseController;
+use App\Http\Controllers\InvoiceController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -131,6 +133,15 @@ Route::middleware('auth')->group(function () {
     // ── Project recommendations (freelancer) ──────────────────────────────────
     Route::get('/recommendations', [RecommendationController::class, 'index'])
         ->name('recommendations.index');
+
+    // Project Invoices & Operational Expenses (R13)
+    Route::get('/projects/{project}/invoices', [InvoiceController::class, 'index'])->name('projects.invoices.index');
+    Route::post('/projects/{project}/invoices', [InvoiceController::class, 'store'])->name('projects.invoices.store');
+    Route::post('/invoices/{invoice}/pay', [InvoiceController::class, 'pay'])->name('invoices.pay');
+
+    Route::get('/projects/{project}/expenses', [ExpenseController::class, 'index'])->name('projects.expenses.index');
+    Route::post('/projects/{project}/expenses', [ExpenseController::class, 'store'])->name('projects.expenses.store');
+    Route::patch('/expenses/{expense}/review', [ExpenseController::class, 'review'])->name('expenses.review');
 });
 
 
