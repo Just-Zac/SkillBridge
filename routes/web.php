@@ -19,6 +19,7 @@ use App\Http\Controllers\VerificationController;
 use App\Http\Controllers\VerificationReviewController;
 use App\Http\Controllers\ReputationController;
 use App\Http\Controllers\ExpenseController;
+use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\InvoiceController;
 use Illuminate\Support\Facades\Route;
 
@@ -142,6 +143,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/projects/{project}/expenses', [ExpenseController::class, 'index'])->name('projects.expenses.index');
     Route::post('/projects/{project}/expenses', [ExpenseController::class, 'store'])->name('projects.expenses.store');
     Route::patch('/expenses/{expense}/review', [ExpenseController::class, 'review'])->name('expenses.review');
+
+    // Post-project client & freelancer reviews (R14)
+    Route::get('/projects/{project}/reviews', [ReviewController::class, 'display'])->name('projects.reviews.display');
+    Route::get('/projects/{project}/reviews/create', [ReviewController::class, 'create'])->name('projects.reviews.create');
+    Route::post('/projects/{project}/reviews', [ReviewController::class, 'store'])->name('projects.reviews.store');
 });
 
 
