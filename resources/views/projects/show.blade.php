@@ -176,6 +176,18 @@
                     @endif
                 </div>
             </div>
+
+            {{-- Dispute resolution & arbitration (R15 / F15) --}}
+            <div class="bg-white shadow rounded-lg p-6 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h3 class="font-semibold text-gray-700">Dispute Resolution</h3>
+                    <p class="text-sm text-gray-500">Raise milestone disputes, submit evidence, and review binding arbitration outcomes.</p>
+                </div>
+                <a href="{{ route('projects.disputes.index', $project) }}"
+                   class="px-4 py-2 bg-red-600 text-white text-sm rounded-md hover:bg-red-700">
+                    {{ __('Manage Disputes') }}
+                </a>
+            </div>
             
 	    {{-- Proposals link (Walid's module, F6) --}}
             @auth

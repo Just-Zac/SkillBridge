@@ -21,6 +21,7 @@ use App\Http\Controllers\ReputationController;
 use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\InvoiceController;
+use App\Http\Controllers\DisputeController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -148,6 +149,17 @@ Route::middleware('auth')->group(function () {
     Route::get('/projects/{project}/reviews', [ReviewController::class, 'display'])->name('projects.reviews.display');
     Route::get('/projects/{project}/reviews/create', [ReviewController::class, 'create'])->name('projects.reviews.create');
     Route::post('/projects/{project}/reviews', [ReviewController::class, 'store'])->name('projects.reviews.store');
+
+    // Dispute resolution & arbitration workflow (R15 / F15)
+    Route::get('/projects/{project}/disputes', [DisputeController::class, 'index'])->name('projects.disputes.index');
+    Route::post('/projects/{project}/disputes', [DisputeController::class, 'store'])->name('projects.disputes.store');
+    Route::get('/projects/{project}/disputes/{dispute}', [DisputeController::class, 'show'])->name('projects.disputes.show');
+    Route::post('/projects/{project}/disputes/{dispute}/evidence', [DisputeController::class, 'storeEvidence'])->name('projects.disputes.evidence.store');
+    Route::get('/projects/{project}/disputes/{dispute}/arbitration', [DisputeController::class, 'arbitration'])->name('projects.disputes.arbitration');
+    Route::post('/projects/{project}/disputes/{dispute}/reviewer', [DisputeController::class, 'assignReviewer'])->name('projects.disputes.reviewer.assign');
+    Route::post('/projects/{project}/disputes/{dispute}/resolve', [DisputeController::class, 'resolve'])->name('projects.disputes.resolve');
+    Route::get('/projects/{project}/disputes/{dispute}/evidence/{evidence}/file', [DisputeController::class, 'downloadEvidence'])
+        ->name('projects.disputes.evidence.file');
 });
 
 
