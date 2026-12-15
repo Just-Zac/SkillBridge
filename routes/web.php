@@ -205,3 +205,18 @@ Route::middleware('auth')->group(function () {
 
     Route::get('versions/{version}/download', [\App\Http\Controllers\DeliverableController::class, 'download'])->name('versions.download');
 });
+
+
+// F10: Project discussion and file sharing (Member 2), discussions part
+Route::middleware('auth')->group(function () {
+    Route::get('projects/{project}/discussions', [\App\Http\Controllers\DiscussionController::class, 'index'])->name('projects.discussions.index');
+    Route::post('projects/{project}/discussions', [\App\Http\Controllers\DiscussionController::class, 'store'])->name('projects.discussions.store');
+
+    Route::get('discussions/{discussion}', [\App\Http\Controllers\DiscussionController::class, 'show'])->name('discussions.show');
+    Route::put('discussions/{discussion}', [\App\Http\Controllers\DiscussionController::class, 'update'])->name('discussions.update');
+    Route::delete('discussions/{discussion}', [\App\Http\Controllers\DiscussionController::class, 'destroy'])->name('discussions.destroy');
+
+    Route::post('discussions/{discussion}/comments', [\App\Http\Controllers\DiscussionController::class, 'comment'])->name('discussions.comments.store');
+    Route::put('comments/{comment}', [\App\Http\Controllers\DiscussionController::class, 'updateComment'])->name('comments.update');
+    Route::delete('comments/{comment}', [\App\Http\Controllers\DiscussionController::class, 'destroyComment'])->name('comments.destroy');
+});
