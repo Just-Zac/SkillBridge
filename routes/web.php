@@ -162,3 +162,17 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+
+// F9: Deliverable submission and revision (Member 2)
+Route::middleware('auth')->group(function () {
+    Route::get('milestones/{milestone}/deliverables', [\App\Http\Controllers\DeliverableController::class, 'index'])->name('milestones.deliverables.index');
+    Route::get('milestones/{milestone}/deliverables/create', [\App\Http\Controllers\DeliverableController::class, 'create'])->name('milestones.deliverables.create');
+    Route::post('milestones/{milestone}/deliverables', [\App\Http\Controllers\DeliverableController::class, 'store'])->name('milestones.deliverables.store');
+
+    Route::get('deliverables/{deliverable}', [\App\Http\Controllers\DeliverableController::class, 'show'])->name('deliverables.show');
+    Route::post('deliverables/{deliverable}/versions', [\App\Http\Controllers\DeliverableController::class, 'resubmit'])->name('deliverables.resubmit');
+    Route::post('deliverables/{deliverable}/review', [\App\Http\Controllers\DeliverableController::class, 'review'])->name('deliverables.review');
+
+    Route::get('versions/{version}/download', [\App\Http\Controllers\DeliverableController::class, 'download'])->name('versions.download');
+});

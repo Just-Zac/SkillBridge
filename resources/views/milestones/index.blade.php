@@ -63,6 +63,7 @@
                                 <td class="px-4 py-3 text-gray-600">{{ $m->dependencies->pluck('title')->join(', ') ?: '-' }}</td>
                                 <td class="px-4 py-3 text-right whitespace-nowrap">
                                 <a href="{{ route('milestones.tasks.index', $m) }}" class="text-indigo-600 hover:underline mr-3">Tasks</a>
+                                <a href="{{ route('milestones.deliverables.index', $m) }}" class="text-indigo-600 hover:underline mr-3">Deliverables</a>
                                     @can('update', $project)
                                     <a href="{{ route('projects.milestones.edit', [$project, $m]) }}" class="text-indigo-600 hover:underline">Edit</a>
                                     <form method="POST" action="{{ route('projects.milestones.destroy', [$project, $m]) }}" class="inline"
