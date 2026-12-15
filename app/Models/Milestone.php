@@ -46,9 +46,14 @@ class Milestone extends Model
         return $this->hasMany(MilestonePayment::class);
     }
 
-    
     public function tasks()
     {
         return $this->hasMany(Task::class);
+    }
+
+    
+    public function deliverables()
+    {
+        return $this->hasMany(Deliverable::class);
     }
 }
