@@ -215,6 +215,40 @@
                     </div>
                 @endif
             @endauth
+            
+            
+            {{-- Discussions link (Walid's module, F10) --}}
+            @auth
+                @if(auth()->id() === $project->client_id || ($project->freelancer_id && auth()->id() === $project->freelancer_id))
+                    <div class="bg-white shadow rounded-lg p-6 flex items-center justify-between">
+                        <div>
+                            <h3 class="font-semibold text-gray-700">Discussions</h3>
+                            <p class="text-sm text-gray-500">{{ $project->discussions()->count() }} discussion(s) between the client and freelancer</p>
+                        </div>
+                        <a href="{{ route('projects.discussions.index', $project) }}"
+                           class="px-4 py-2 bg-gray-800 text-white text-sm rounded-md hover:bg-gray-700">
+                            Open Discussions
+                        </a>
+                    </div>
+                @endif
+            @endauth
+
+            
+            {{-- Files link (Walid's module, F10) --}}
+            @auth
+                @if(auth()->id() === $project->client_id || ($project->freelancer_id && auth()->id() === $project->freelancer_id))
+                    <div class="bg-white shadow rounded-lg p-6 flex items-center justify-between">
+                        <div>
+                            <h3 class="font-semibold text-gray-700">Shared Files</h3>
+                            <p class="text-sm text-gray-500">{{ $project->files()->count() }} file(s) shared on this project</p>
+                        </div>
+                        <a href="{{ route('projects.files.index', $project) }}"
+                           class="px-4 py-2 bg-gray-800 text-white text-sm rounded-md hover:bg-gray-700">
+                            Open Files
+                        </a>
+                    </div>
+                @endif
+            @endauth
 
         </div>
     </div>
