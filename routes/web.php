@@ -220,3 +220,12 @@ Route::middleware('auth')->group(function () {
     Route::put('comments/{comment}', [\App\Http\Controllers\DiscussionController::class, 'updateComment'])->name('comments.update');
     Route::delete('comments/{comment}', [\App\Http\Controllers\DiscussionController::class, 'destroyComment'])->name('comments.destroy');
 });
+
+
+// F10: Project discussion and file sharing (Member 2), files part
+Route::middleware('auth')->group(function () {
+    Route::get('projects/{project}/files', [\App\Http\Controllers\ProjectFileController::class, 'index'])->name('projects.files.index');
+    Route::post('projects/{project}/files', [\App\Http\Controllers\ProjectFileController::class, 'store'])->name('projects.files.store');
+    Route::get('files/{file}/download', [\App\Http\Controllers\ProjectFileController::class, 'download'])->name('files.download');
+    Route::delete('files/{file}', [\App\Http\Controllers\ProjectFileController::class, 'destroy'])->name('files.destroy');
+});
