@@ -63,4 +63,16 @@ class Project extends Model
     {
         return $query->where('status', 'open');
     }
+
+    
+    public function discussions()
+    {
+        return $this->hasMany(Discussion::class);
+    }
+
+    public function files()
+    {
+        return $this->hasMany(ProjectFile::class);
+    }
+
 }
