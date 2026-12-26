@@ -15,7 +15,7 @@ class Project extends Model
         'category', 'experience_level', 'work_arrangement',
     ];
 
-    /** Treat deadline as a date object, so views can call ->format(). */
+    /** Treat deadline as a date object, so views can call ->format() */
     protected function casts(): array
     {
         return [
@@ -56,9 +56,8 @@ class Project extends Model
                     ->withPivot('min_proficiency');
     }
 
-    // ── Scopes ────────────────────────────────────────────────────────────────
-
-    /** Only projects with status = 'open'. */
+    // Scopes
+    /** Only projects with status = 'open' */
     public function scopeOpen(Builder $query): Builder
     {
         return $query->where('status', 'open');

@@ -14,7 +14,6 @@ use Illuminate\View\View;
 class ProjectController extends Controller
 {
     /**
-     * "My Projects": the logged-in client's own projects.
      * Only users who may post projects (clients) can see this page.
      */
     public function index(): View
@@ -99,10 +98,7 @@ class ProjectController extends Controller
                          ->with('success', 'Project updated.');
     }
 
-    /**
-     * Close the project (set status to 'closed').
-     * Uses a custom policy action 'close'.
-     */
+  
     public function close(Project $project): RedirectResponse
     {
         $this->authorize('close', $project);
@@ -113,7 +109,7 @@ class ProjectController extends Controller
                          ->with('success', 'Project closed.');
     }
 
-    // ── Helpers ───────────────────────────────────────────────────────────────
+    // Helper
 
     private function syncSkills(Project $project, Request $request): void
     {
